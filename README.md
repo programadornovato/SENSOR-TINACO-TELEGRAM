@@ -23,7 +23,7 @@ Un **ESP32** y un **sensor ultrasónico** miden cuánta agua queda en tu tinaco,
 
 | Componente | Notas |
 |---|---|
-| **ESP32 DevKit V1** (30 pines, WROOM-32) | El cerebro |
+| **ESP32 DevKit** (38 pines, WROOM-32) | El cerebro. También sirve el de 30 pines |
 | Sensor ultrasónico **HC-SR04** | Para probar y para el video. **No es a prueba de agua** |
 | 1 × resistencia de **1 kΩ** y 1 × de **2 kΩ** | Protegen al ESP32. Sin la de 2 kΩ, pon dos de 1 kΩ en serie |
 | Protoboard y cables dupont | |
@@ -39,11 +39,15 @@ Un **ESP32** y un **sensor ultrasónico** miden cuánta agua queda en tu tinaco,
 
 | Sensor | ESP32 |
 |---|---|
-| **VCC** | **VIN** (5 V) |
-| **GND** | GND |
-| **TRIG** | **D25** (GPIO25) |
-| **ECHO** | resistencia de **1 kΩ** → **D26** (GPIO26) |
-| — | resistencia de **2 kΩ** entre **D26** y **GND** |
+| **VCC** | **5V** (en otras placas dice **VIN**) |
+| **GND** | **GND** junto a la antena (al lado de G23) |
+| **TRIG** | **G25** (o D25) |
+| **ECHO** | resistencia de **1 kΩ** → **G26** (o D26) |
+| — | resistencia de **2 kΩ** entre **G26** y **GND** |
+
+> ⚠️ **Guíate por el nombre impreso en tu placa, no por la posición.** No conectes nada en **CMD, CLK, SD0, SD1, SD2 ni SD3**: son de la memoria interna y la placa falla. CMD está junto a 5V y es fácil confundirlo con GND.
+>
+> En la placa de **30 pines** el orden cambia: usa cualquier pin que diga **GND**.
 
 > ⚠️ **No conectes ECHO directo al ESP32**: entrega 5 V y puede dañar el pin. Las dos resistencias lo bajan a 3.3 V.
 
@@ -108,10 +112,11 @@ Los ajustes se guardan aunque se vaya la luz.
 
 | Síntoma | Solución |
 |---|---|
-| *"El sensor no responde"* | Revisa VCC en **VIN**, GND y que TRIG y ECHO no estén cambiados |
+| *"El sensor no responde"* | Revisa VCC en **5V** (o VIN), GND y que TRIG y ECHO no estén cambiados |
 | El nivel brinca mucho | Aleja el sensor de las paredes y de la caída del agua, y ponlo derecho |
 | Marca lleno y no lo está | Algo tapa el sensor, o hay que repetir `/lleno` y `/vacio` |
 | No aparece la red `Tinaco-XXXX` | Presiona **EN** 3 veces seguidas |
+| Con el circuito conectado, el portal no abre o la placa falla | Revisa que el GND del sensor esté en el **GND junto a la antena** y no en **CMD** |
 | No se conecta al Wi-Fi | La red debe ser de **2.4 GHz**. En la azotea quizá necesites un repetidor |
 | El bot no contesta | Revisa el token |
 | Dejó de medir después de unas semanas | La humedad daña el HC-SR04: cámbialo por el **JSN-SR04T** |
