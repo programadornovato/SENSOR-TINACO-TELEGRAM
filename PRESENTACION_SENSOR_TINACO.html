@@ -56,27 +56,12 @@
   #conns b{font-weight:700}
 
 
-  /* escena final: baja el agua -> aviso a Telegram */
-  .onda,.burbuja,.avion{opacity:0;transform-box:fill-box;transform-origin:center}
-  .onda{transform-origin:50% 0}
-  #agua{transform:translateY(0)}
-  .midiendo .onda{animation:onda 1.5s ease-out infinite}
-  .midiendo .onda.o2{animation-delay:.5s}.midiendo .onda.o3{animation-delay:1s}
-  @keyframes onda{0%{transform:translateY(0) scale(.5);opacity:.95}100%{transform:translateY(62px) scale(1.5);opacity:0}}
-  .alerta #agua{animation:baja 3.2s ease-in-out .5s both}
-  @keyframes baja{from{transform:translateY(0)}to{transform:translateY(112px)}}
-  .alerta .avion{animation:avion 1.3s ease-in-out 3.7s both}
-  @keyframes avion{0%{transform:translate(-190px,70px) scale(.6);opacity:0}20%{opacity:1}85%{opacity:1}100%{transform:none;opacity:0}}
-  .alerta .burbuja{animation:burbuja .6s cubic-bezier(.2,1.6,.4,1) 4.9s both}
-  @keyframes burbuja{from{opacity:0;transform:translateY(24px) scale(.8)}to{opacity:1;transform:none}}
   #intro .flota{animation:flota 3s ease-in-out infinite}
   @keyframes flota{50%{transform:translateY(-9px)}}
   /* ?completo: diagrama terminado y quieto (para capturas) */
   body.static #cap,body.static #prog,body.static #hint{display:none}
   body.static *{animation:none!important;transition:none!important}
   body.static .comp.flash{filter:none}
-  body.static .burbuja{opacity:1}
-  body.static #agua{transform:translateY(112px)}
   #conns li.nota{color:#9DB8D2;font-size:15.5px}
   #conns li.nota .chip{background:none!important;border:1.5px dashed #7f97b3;box-shadow:none;height:0}
   #warn{margin-top:18px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,180,60,.6);background:rgba(255,166,43,.1);color:#FFDDA6;font-size:16px;line-height:1.4;opacity:0;transform:translateY(12px);transition:all .6s .25s}
@@ -110,8 +95,7 @@
 <g id="scene">
 
 <defs><pattern id="malla" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6M0 0V6" stroke="#8E9AA5" stroke-width="1.4"/></pattern>
-<linearGradient id="gAgua" x2="0" y2="1"><stop stop-color="#45BDFF"/><stop offset="1" stop-color="#1767C6"/></linearGradient>
-<clipPath id="cTanque"><path d="M74 640H366V842Q366 856 352 856H88Q74 856 74 842Z"/></clipPath></defs>
+</defs>
 <g id="c-board" class="comp">
 <rect x="558" y="112" width="204" height="488" rx="12" fill="#1B2733" stroke="#0A1118" stroke-width="2"/>
 <rect x="563" y="148" width="18" height="402" rx="3" fill="#0C0F13"/><rect x="739" y="148" width="18" height="402" rx="3" fill="#0C0F13"/>
@@ -163,11 +147,6 @@
 <circle cx="748" cy="538" r="5.5" fill="#1b1b1b" stroke="#8a7a3c" stroke-width="2.4"/><text class="ts" x="735" y="542" text-anchor="end" fill="#C77B7B">CLK</text>
 </g>
 
-<g id="c-usb" class="comp">
-<path d="M660 610V676" stroke="#20262E" stroke-width="13"/><path d="M660 610V676" stroke="#4A5866" stroke-width="3"/><rect x="644" y="596" width="32" height="28" rx="5" fill="#2A323B" stroke="#4A5866"/>
-<rect x="616" y="672" width="88" height="72" rx="10" fill="#EEF1F5" stroke="#A9B2BD" stroke-width="2"/><path d="M642 744v16M678 744v16" stroke="#A9B2BD" stroke-width="7"/><text class="th" x="660" y="704" text-anchor="middle" fill="#333">5 V</text><text class="ts" x="660" y="724" text-anchor="middle" fill="#555">1 A o más</text>
-<text class="th lbl" x="660" y="784" text-anchor="middle">Cargador de celular</text></g>
-
 <g id="c-sensor" class="comp">
 <text class="th lbl" x="200" y="112" text-anchor="middle">Sensor ultrasónico HC-SR04</text>
 <rect x="60" y="128" width="280" height="140" rx="9" fill="#1C5FA8" stroke="#0E3866" stroke-width="2"/><circle cx="72" cy="140" r="4.500" fill="#07182a"/><circle cx="328" cy="140" r="4.500" fill="#07182a"/>
@@ -177,29 +156,6 @@
 
 <g id="c-r1" class="comp"><g transform="translate(350 349) rotate(0)"><rect x="-34" y="-2.5" width="68" height="5" fill="#C9CED4"/><rect x="-24" y="-9" width="48" height="18" rx="8" fill="#E4C99A" stroke="#A98B55"/><rect x="-15" y="-9" width="5" height="18" fill="#6D3B1A"/><rect x="-5" y="-9" width="5" height="18" fill="#111"/><rect x="5" y="-9" width="5" height="18" fill="#C62828"/><rect x="15" y="-9" width="4" height="18" fill="#C9A227"/></g><text class="th lbl" x="350" y="333" text-anchor="middle">1 kΩ</text></g>
 <g id="c-r2" class="comp"><g transform="translate(450 415) rotate(90)"><rect x="-34" y="-2.5" width="68" height="5" fill="#C9CED4"/><rect x="-24" y="-9" width="48" height="18" rx="8" fill="#E4C99A" stroke="#A98B55"/><rect x="-15" y="-9" width="5" height="18" fill="#C62828"/><rect x="-5" y="-9" width="5" height="18" fill="#111"/><rect x="5" y="-9" width="5" height="18" fill="#C62828"/><rect x="15" y="-9" width="4" height="18" fill="#C9A227"/></g><text class="th lbl" x="470" y="420">2 kΩ</text></g>
-
-<g id="c-tank" class="comp">
-<rect x="74" y="636" width="292" height="222" rx="14" fill="#0B1A28"/>
-<g clip-path="url(#cTanque)"><g id="agua"><path d="M74 688Q98 680 122 688T170 688T218 688T266 688T314 688T366 688V1000H74Z" fill="url(#gAgua)"/><path d="M74 688Q98 680 122 688T170 688T218 688T266 688T314 688T366 688" fill="none" stroke="#B9E7FF" stroke-width="3"/></g></g>
-<path d="M66 640V842Q66 864 88 864H352Q374 864 374 842V640" fill="none" stroke="#5D7184" stroke-width="9" stroke-linecap="round"/>
-<path d="M58 640Q66 606 150 602H290Q374 606 382 640Z" fill="#3B4B5A" stroke="#24303B" stroke-width="2"/>
-<rect x="176" y="586" width="88" height="20" rx="4" fill="#1C5FA8" stroke="#0E3866" stroke-width="2"/><g fill="#C9CED4" stroke="#7D868F" stroke-width="1.500"><rect x="183" y="640" width="28" height="14" rx="3"/><rect x="229" y="640" width="28" height="14" rx="3"/></g><path d="M197 606v34M243 606v34" stroke="#C9CED4" stroke-width="18" opacity=".45"/>
-<g fill="none" stroke="#7CF5E0" stroke-width="3" stroke-linecap="round"><path class="onda" d="M196 662Q220 676 244 662"/><path class="onda o2" d="M196 662Q220 676 244 662"/><path class="onda o3" d="M196 662Q220 676 244 662"/></g>
-<text class="th lbl" x="398" y="628">Sensor en la tapa,</text><text class="ts sub" x="398" y="645">viendo derecho al agua</text>
-<g stroke="#9DB8D2" stroke-width="2" fill="none"><path d="M392 660V688M386 660H398M386 688H398"/><path d="M412 660V856M406 660H418M406 856H418"/></g>
-<text class="th" x="426" y="684" fill="#7CF5E0">LLENO</text><text class="ts sub" x="426" y="700">sensor → agua</text><text class="th" x="426" y="790" fill="#FFB454">VACÍO</text><text class="ts sub" x="426" y="806">sensor → fondo</text></g>
-
-<g id="c-phone" class="comp"><g transform="translate(-20 -120)">
-<rect x="900" y="290" width="240" height="470" rx="30" fill="#0B0F14" stroke="#6A7E92" stroke-width="3"/><rect x="912" y="304" width="216" height="442" rx="20" fill="#0E1A27"/>
-<path d="M912 324q0-20 20-20h176q20 0 20 20v34H912Z" fill="#22364A"/><circle cx="940" cy="331" r="16" fill="#2AA3E8"/><path d="M930 331L950 322L946 341L939 336L936 340L935 334Z" fill="#fff"/>
-<text class="th" x="966" y="328" fill="#fff">Mi tinaco</text><text class="ts" x="966" y="345" fill="#8FB2D1">bot</text>
-<g class="burbuja"><rect x="922" y="376" width="196" height="118" rx="12" fill="#2B5278"/>
-<text class="th" x="934" y="402" fill="#fff">⚠️ Tinaco bajo</text><text class="th" x="934" y="426" fill="#fff">💧 Tinaco al 25%</text>
-<g><rect x="934" y="438" width="14" height="14" rx="2.500" fill="#3FA9FF"/><rect x="951" y="438" width="14" height="14" rx="2.500" fill="#3FA9FF"/><rect x="968" y="438" width="14" height="14" rx="2.500" fill="#3FA9FF"/><rect x="985" y="438" width="14" height="14" rx="2.500" fill="#E3EBF2"/><rect x="1002" y="438" width="14" height="14" rx="2.500" fill="#E3EBF2"/><rect x="1019" y="438" width="14" height="14" rx="2.500" fill="#E3EBF2"/><rect x="1036" y="438" width="14" height="14" rx="2.500" fill="#E3EBF2"/><rect x="1053" y="438" width="14" height="14" rx="2.500" fill="#E3EBF2"/><rect x="1070" y="438" width="14" height="14" rx="2.500" fill="#E3EBF2"/><rect x="1087" y="438" width="14" height="14" rx="2.500" fill="#E3EBF2"/></g>
-<text class="ts" x="934" y="476" fill="#D5E6F5">Quedan 275 de 1100 litros</text></g>
-<rect x="924" y="694" width="192" height="36" rx="18" fill="#1D2C3B"/><text class="ts" x="942" y="717" fill="#8FA5BA">/nivel</text>
-<g class="avion"><path d="M860 500L920 474L906 532L886 516L878 528L876 510Z" fill="#fff" stroke="#2AA3E8" stroke-width="3" stroke-linejoin="round"/></g>
-<text class="th lbl" x="1020" y="786" text-anchor="middle">Tu bot de Telegram</text></g></g>
 
 <g id="wires"></g>
 <g id="flows"></g>
@@ -227,10 +183,10 @@
 <g fill="#071221"><ellipse cx="-36" cy="22" rx="14" ry="17"/><ellipse cx="36" cy="22" rx="14" ry="17"/></g><g fill="#fff"><circle cx="-41" cy="15" r="5.500"/><circle cx="31" cy="15" r="5.500"/><circle cx="-31" cy="29" r="2.500"/><circle cx="41" cy="29" r="2.500"/></g>
 <ellipse cx="-64" cy="48" rx="12" ry="7" fill="#FF8FA8" opacity=".85"/><ellipse cx="64" cy="48" rx="12" ry="7" fill="#FF8FA8" opacity=".85"/><path d="M-20 50Q0 74 20 50" fill="none" stroke="#071221" stroke-width="6" stroke-linecap="round"/></g>
 <g><circle cx="118" cy="108" r="38" fill="#2AA3E8" stroke="#fff" stroke-width="4"/><path d="M94 109L141 88L132 131L114 119L106 128L104 114Z" fill="#fff"/></g></svg>
-  <div class="k">TUTORIAL · ESP32 + TELEGRAM</div>
+  <div class="k">DIAGRAMA DE CONEXIONES · ESP32</div>
   <h1>ACUAGRAM</h1>
   <h2>TINACO INTELIGENTE</h2>
-  <p>Te avisa al celular antes de que te quedes sin agua</p>
+  <p>Cómo conectar el sensor de nivel, paso a paso</p>
   <div class="press">Presiona ENTER ▶</div>
 </div>
 <div id="tip"></div>
@@ -248,14 +204,13 @@ const W={
  e3:{g:"Divisor",c:C.echo,t:["El mismo punto (G26)","2 kΩ"],d:"M450 349V383",dot:[450,349,C.echo]},
  e4:{g:"Divisor",c:C.gnd,t:["2 kΩ","GND (mismo cable)"],d:"M450 447V470H530V356A7 7 0 0 0 530 342V335A7 7 0 0 0 530 321V280",dot:[530,280,C.gnd]}
 };
-const FULL=[30,60,1130,820];
+const FULL=[40,72,770,545];
 const STEPS=[
  {intro:true,view:FULL},
- {n:"Paso 1",title:"ESP32 DevKit",sub:"El cerebro: mide el agua y te manda el aviso por Wi‑Fi.",comps:["c-board"],wires:[],notes:["Primero grábale <b>firmware.bin</b> por USB","Guíate por el <b>nombre impreso</b>: G25 = D25 y 5V = VIN"],view:[420,96,480,512]},
+ {n:"Paso 1",title:"ESP32 DevKit",sub:"La placa que lee el sensor.",comps:["c-board"],wires:[],notes:["Primero grábale <b>firmware.bin</b> por USB","Guíate por el <b>nombre impreso</b>: G25 = D25 y 5V = VIN"],view:[420,96,480,512]},
  {n:"Paso 2",title:"Sensor ultrasónico",sub:"Mide a qué distancia está el agua, como un murciélago.",comps:["c-sensor"],wires:["vcc","trig","gnd"],notes:["<b>ECHO</b> se conecta en el siguiente paso"],warn:"⚠️ Usa el GND que está junto a la antena. No conectes nada en CMD, CLK ni SD0 a SD3: son de la memoria y la placa falla.",view:[40,70,770,540]},
  {n:"Paso 3",title:"Divisor de voltaje",sub:"Dos resistencias que bajan los 5 V del ECHO a 3.3 V.",comps:["c-r1","c-r2"],wires:["e1","e2","e3","e4"],warn:"⚠️ No conectes ECHO directo al ESP32: sus 5 V pueden dañar el pin.",view:[170,230,440,320]},
- {n:"Paso 4",title:"Montaje en el tinaco",sub:"El sensor va en la tapa. El ESP32, afuera, en una caja cerrada.",comps:["c-tank","c-usb"],wires:[],notes:["Con el tinaco lleno manda <b>/lleno</b>","La distancia al fondo: <b>/vacio 120</b> (en cm)"],warn:"⚠️ El HC‑SR04 no es a prueba de agua: para dejarlo fijo usa el JSN‑SR04T. Cargador y cables lejos del agua y la lluvia.",view:[40,540,720,335]},
- {n:"¡Listo!",title:"¡Aviso en tu celular!",sub:"El agua baja, el sensor lo nota y tu bot de Telegram te avisa.",comps:["c-phone"],wires:[],notes:["Pregunta cuando quieras con <b>/nivel</b>"],final:true,view:FULL}
+ {n:"¡Listo!",title:"Diagrama completo",sub:"Revisa cada cable antes de conectar el USB.",comps:[],wires:[],notes:["Se alimenta por el <b>USB</b>: 5 V, 1 A o más"],final:true,view:FULL}
 ];
 const NS="http://www.w3.org/2000/svg";
 const svg=document.getElementById("svg"),wg=document.getElementById("wires"),fg=document.getElementById("flows"),dg=document.getElementById("dots"),fx=document.getElementById("fx");
@@ -335,7 +290,7 @@ function showComp(id,flash){
 
 /* ---------- pasos ---------- */
 function reset(){
-  token++;svg.classList.remove("alerta","midiendo");clearAll();wg.innerHTML="";fg.innerHTML="";dg.innerHTML="";fx.innerHTML="";conns.innerHTML="";
+  token++;clearAll();wg.innerHTML="";fg.innerHTML="";dg.innerHTML="";fx.innerHTML="";conns.innerHTML="";
   document.querySelectorAll(".comp").forEach(g=>g.classList.remove("show","flash"));
 }
 function applyInstant(s){
@@ -374,11 +329,10 @@ function go(n,animate=true){
   document.getElementById("intro").classList.toggle("hide",!s.intro);
   for(let i=1;i<n;i++)applyInstant(STEPS[i]);
   if(s.intro){cap.classList.remove("in");cam(s.view,animate?900:1);updProg();return}
-  if(n>=4)svg.classList.add("midiendo");
   caption(s);
   cam(s.view,animate?1100:1);
-  if(s.final){flowAll();void svg.getBoundingClientRect();svg.classList.add("alerta");
-    document.querySelectorAll(".comp").forEach(g=>{g.classList.add("flash");setTimeout(()=>g.classList.remove("flash"),1400)})}
+  if(s.final){flowAll();["vcc","trig","gnd","e1","e2","e4"].forEach(id=>addConn(id,false));
+    document.querySelectorAll(".comp.show").forEach(g=>{g.classList.add("flash");setTimeout(()=>g.classList.remove("flash"),1400)})}
   if(animate)play(s,token);
   else{applyInstant(s);(s.wires||[]).forEach(id=>addConn(id,false));(s.notes||[]).forEach(addNote)}
   updProg();
